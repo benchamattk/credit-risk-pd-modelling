@@ -1,0 +1,93 @@
+table,field,dtype,description
+applicants,customer_id,int64,Synthetic borrower key
+applicants,application_date,datetime64[ns],Application month-end
+applicants,income_at_application,float64,Monthly income at application THB
+applicants,dti_at_application,float64,Debt-to-income at application
+applicants,bureau_score,float64,Synthetic bureau score; may be missing
+applicants,bureau_missing_reason,object,Observed / thin file / technical
+applicants,requested_limit,int64,Requested revolving limit THB
+applicants,approval_flag,int64,"1 approved and booked, 0 rejected"
+applicants,origination_date,datetime64[ns],"Booking month-end, null for rejected"
+macro,as_of_date,datetime64[ns],Snapshot month-end or event date
+macro,regime,object,Simulated macro regime
+macro,stress_index,float64,Synthetic macro stress known at snapshot
+macro,gdp_growth_pct,float64,Synthetic GDP growth percentage
+macro,unemployment_pct,float64,Synthetic unemployment percentage
+macro,interest_rate_pct,float64,Synthetic interest rate percentage
+monthly_panel,customer_id,int64,Synthetic borrower key
+monthly_panel,as_of_date,datetime64[ns],Snapshot month-end or event date
+monthly_panel,month_index,int64,Zero-based calendar month index
+monthly_panel,months_on_book,int64,Months since origination
+monthly_panel,income,float64,Current monthly income THB
+monthly_panel,dti_ratio,float64,Current debt-to-income ratio
+monthly_panel,credit_limit,int64,Revolving limit THB
+monthly_panel,outstanding_balance,float64,Drawn balance THB
+monthly_panel,undrawn_amount,float64,Limit less balance THB
+monthly_panel,utilization_ratio,float64,"Drawn balance divided by limit, rounded"
+monthly_panel,ead_proxy,float64,Balance + 50% undrawn; illustrative THB
+monthly_panel,dpd,int64,Representative days past due
+monthly_panel,utp_flag,int64,Active simulated UTP indicator
+monthly_panel,default_status,int64,Current default state
+monthly_panel,default_event,int64,Entry into default this month
+monthly_panel,cure_event,int64,Exit from default after three clean snapshots
+monthly_panel,redefault_event,int64,Default entry after prior cure
+monthly_panel,default_episode_count,int64,Cumulative entries through snapshot
+monthly_panel,default_trigger,object,DPD / UTP / DPD+UTP / none
+monthly_panel,bureau_score,float64,Synthetic bureau score; may be missing
+monthly_panel,bureau_missing_reason,object,Observed / thin file / technical
+monthly_panel,regime,object,Simulated macro regime
+monthly_panel,stress_index,float64,Synthetic macro stress known at snapshot
+monthly_panel,gdp_growth_pct,float64,Synthetic GDP growth percentage
+monthly_panel,unemployment_pct,float64,Synthetic unemployment percentage
+monthly_panel,interest_rate_pct,float64,Synthetic interest rate percentage
+monthly_panel,max_dpd_3m,int64,Max DPD over up to 3 snapshots
+monthly_panel,mean_util_3m,float64,Mean utilization over up to 3 snapshots
+monthly_panel,months_observed_3m,int64,Number of available snapshots in 3-month history
+events,customer_id,int64,Synthetic borrower key
+events,as_of_date,datetime64[ns],Snapshot month-end or event date
+events,dpd,int64,Representative days past due
+events,utp_flag,int64,Active simulated UTP indicator
+events,default_status,int64,Current default state
+events,default_event,int64,Entry into default this month
+events,cure_event,int64,Exit from default after three clean snapshots
+events,redefault_event,int64,Default entry after prior cure
+events,default_episode_count,int64,Cumulative entries through snapshot
+events,default_trigger,object,DPD / UTP / DPD+UTP / none
+pd_abt,customer_id,int64,Synthetic borrower key
+pd_abt,as_of_date,datetime64[ns],Snapshot month-end or event date
+pd_abt,performance_end,datetime64[ns],12-month horizon end; metadata
+pd_abt,observed_months,int64,Available follow-up months capped at 12; metadata
+pd_abt,matured_flag,int64,Full 12-month horizon available
+pd_abt,right_censored_flag,int64,Immature and outcome unknown
+pd_abt,event_date_in_window,datetime64[ns],Future default entry date inside horizon; audit only
+pd_abt,default_12m,Int8,"1 event, 0 confirmed no event, null unknown"
+pd_abt,split,object,Temporal split or unused
+pd_abt,months_on_book,int64,Months since origination
+pd_abt,income,float64,Current monthly income THB
+pd_abt,dti_ratio,float64,Current debt-to-income ratio
+pd_abt,credit_limit,int64,Revolving limit THB
+pd_abt,outstanding_balance,float64,Drawn balance THB
+pd_abt,undrawn_amount,float64,Limit less balance THB
+pd_abt,utilization_ratio,float64,"Drawn balance divided by limit, rounded"
+pd_abt,bureau_score,float64,Synthetic bureau score; may be missing
+pd_abt,bureau_missing_reason,object,Observed / thin file / technical
+pd_abt,dpd,int64,Representative days past due
+pd_abt,default_episode_count,int64,Cumulative entries through snapshot
+pd_abt,max_dpd_3m,int64,Max DPD over up to 3 snapshots
+pd_abt,mean_util_3m,float64,Mean utilization over up to 3 snapshots
+pd_abt,months_observed_3m,int64,Number of available snapshots in 3-month history
+pd_abt,stress_index,float64,Synthetic macro stress known at snapshot
+application_abt,customer_id,int64,Synthetic borrower key
+application_abt,application_date,datetime64[ns],Application month-end
+application_abt,income_at_application,float64,Monthly income at application THB
+application_abt,dti_at_application,float64,Debt-to-income at application
+application_abt,bureau_score,float64,Synthetic bureau score; may be missing
+application_abt,bureau_missing_reason,object,Observed / thin file / technical
+application_abt,requested_limit,int64,Requested revolving limit THB
+application_abt,approval_flag,int64,"1 approved and booked, 0 rejected"
+application_abt,origination_date,datetime64[ns],"Booking month-end, null for rejected"
+application_abt,default_12m,Int8,"1 event, 0 confirmed no event, null unknown"
+application_abt,matured_flag,float64,Full 12-month horizon available
+application_abt,right_censored_flag,float64,Immature and outcome unknown
+application_abt,split,object,Temporal split or unused
+application_abt,outcome_status,object,Application outcome category incl rejected and censored

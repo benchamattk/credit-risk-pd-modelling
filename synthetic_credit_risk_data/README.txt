@@ -1,0 +1,1 @@
+Synthetic data only. No real customers or macro data. See notebook for feature allowlists, assumptions and temporal split. Blank target is unknown, not zero. THB. Seed 42.
